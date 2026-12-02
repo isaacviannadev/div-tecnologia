@@ -8,7 +8,9 @@ import {
   cta,
   hero,
   type Lang,
+  portfolio,
   process,
+  projects,
   quote,
   services,
   stats,
@@ -138,6 +140,39 @@ export function HomeView() {
                 <p>{t(s.desc)}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ PORTFOLIO ============ */}
+      <section className="sec" id="portfolio">
+        <div className="wrap">
+          <div className="sec-head reveal">
+            <div>
+              <span className="idx">{portfolio.idx}</span>
+              <h2>{t(portfolio.title)}</h2>
+            </div>
+            <p className="sec-note">{t(portfolio.note)}</p>
+          </div>
+        </div>
+        <div className="wrap">
+          <div className="work-grid reveal">
+            {projects.map((p) => (
+              <Link className="work" href={`/portfolio#${p.slug}`} key={p.slug}>
+                <span className="work-img">
+                  <img src={p.image} alt={t(p.alt)} loading="lazy" width={1280} height={800} />
+                </span>
+                <span className="tag">{t(p.kind)}</span>
+                <h3>{p.name}</h3>
+                <p>{t(p.summary)}</p>
+              </Link>
+            ))}
+            <Link className="work more" href="/portfolio">
+              <span className="more-in">
+                <span>{t(portfolio.more)}</span>
+                <span className="arw">↗</span>
+              </span>
+            </Link>
           </div>
         </div>
       </section>

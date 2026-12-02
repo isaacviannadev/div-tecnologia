@@ -10,6 +10,7 @@ export const nav = {
   links: [
     { href: "/diagnostico", label: { pt: "Diagnóstico", en: "Audit" } },
     { href: "/servicos", label: { pt: "Serviços", en: "Services" } },
+    { href: "/portfolio", label: { pt: "Portfólio", en: "Work" } },
     { href: "/#process", label: { pt: "Processo", en: "Process" } },
     { href: "/sobre", label: { pt: "Sobre", en: "About" } },
     { href: "/contato", label: { pt: "Contato", en: "Contact" } },
@@ -217,7 +218,7 @@ export const stats = [
 ];
 
 export const process = {
-  idx: "[ 02 — PROCESSO ]",
+  idx: "[ 03 — PROCESSO ]",
   title: { pt: "Do caos à adoção.", en: "From chaos to adoption." },
   note: {
     pt: "Um caminho enxuto, em quatro fases, desenhado para entregar valor desde a primeira semana.",
@@ -834,4 +835,179 @@ export const feedback = {
   invalidEmail: { pt: "E-mail inválido", en: "Invalid email" },
   required: { pt: "Campo obrigatório", en: "Required field" },
   sending: { pt: "Enviando…", en: "Sending…" },
+};
+
+/* ============================================================
+   Portfolio: products DIV designed and built end to end
+   ============================================================ */
+export type Project = {
+  slug: string;
+  name: string;
+  kind: L;
+  url: string;
+  domain: string;
+  image: string;
+  alt: L;
+  summary: L;
+  desc: L;
+  bullets: L[];
+  tags: string[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "div-deck",
+    name: "DIV Deck",
+    kind: { pt: "Hardware · app desktop · firmware", en: "Hardware · desktop app · firmware" },
+    url: "https://deck.divtecnologia.com.br",
+    domain: "deck.divtecnologia.com.br",
+    image: "/portfolio/div-deck.webp",
+    alt: {
+      pt: "DIV Deck MX na mesa, com as teclas iluminadas e a tela OLED",
+      en: "DIV Deck MX on a desk, with lit keys and its OLED screen",
+    },
+    summary: {
+      pt: "Controlador de atalhos com 15 teclas e um app que troca o perfil conforme o app em foco.",
+      en: "A 15-key shortcut controller with an app that switches profiles to match the app in focus.",
+    },
+    desc: {
+      pt: "Produto próprio, do circuito ao site. Três modelos (teclas mecânicas, tela de toque de 4\" e de 4,3\") usam o mesmo app para macOS e Windows, que manda atalhos, abre apps, grava macros e mantém o firmware dos decks atualizado pelo cabo USB.",
+      en: "Our own product, from the circuit board to the website. Three models (mechanical keys, a 4\" and a 4.3\" touchscreen) share one app for macOS and Windows that sends shortcuts, opens apps, records macros and keeps the decks' firmware up to date over USB.",
+    },
+    bullets: [
+      { pt: "App desktop em Rust e React, com atualização automática", en: "Desktop app in Rust and React, with auto-updates" },
+      { pt: "Firmware para ESP32 e placa de circuito própria", en: "ESP32 firmware and a custom circuit board" },
+      { pt: "Caixas e peças desenhadas para impressão 3D", en: "Enclosures and parts designed for 3D printing" },
+      { pt: "Site com o produto em 3D interativo", en: "Website with an interactive 3D product" },
+    ],
+    tags: ["Tauri", "Rust", "React", "ESP32", "C++", "Three.js"],
+  },
+  {
+    slug: "reve",
+    name: "Revê",
+    kind: { pt: "SaaS · retrospectivas de time", en: "SaaS · team retrospectives" },
+    url: "https://reve.divtecnologia.com.br",
+    domain: "reve.divtecnologia.com.br",
+    image: "/portfolio/reve.webp",
+    alt: { pt: "Página inicial do Revê com um quadro de retrospectiva", en: "Revê home page with a retrospective board" },
+    summary: {
+      pt: "Retrospectivas ao vivo para times que se reúnem em chamada.",
+      en: "Live retrospectives for teams that meet on a call.",
+    },
+    desc: {
+      pt: "Cada pessoa escreve em segredo, os cartões viram juntos e a conversa termina em ações com responsável e data, que voltam na retro seguinte. Pensado para que ninguém ancore a sala e todo mundo participe.",
+      en: "Everyone writes in private, the cards flip together and the discussion ends in actions with an owner and a date that come back at the next retro. Built so no one anchors the room and everyone takes part.",
+    },
+    bullets: [
+      { pt: "Anonimato garantido no banco de dados, até para quem facilita", en: "Anonymity enforced in the database, even from the facilitator" },
+      { pt: "Votação oculta, oito modelos e jogos de aquecimento", en: "Hidden voting, eight templates and warm-up games" },
+      { pt: "Convidados entram por link, sem criar conta", en: "Guests join from a link, no account needed" },
+      { pt: "Interface em sete idiomas", en: "Interface in seven languages" },
+    ],
+    tags: ["Realtime", "i18n", "Privacy by design"],
+  },
+  {
+    slug: "zeloclub",
+    name: "Zeloclub",
+    kind: { pt: "Marketplace · cuidado em casa", en: "Marketplace · home care" },
+    url: "https://zeloclub.com.br",
+    domain: "zeloclub.com.br",
+    image: "/portfolio/zeloclub.webp",
+    alt: { pt: "Página inicial do Zeloclub: encontre cuidadores para a sua rotina", en: "Zeloclub home page: find caregivers for your routine" },
+    summary: {
+      pt: "Marketplace que aproxima famílias e cuidadores.",
+      en: "A marketplace that brings families and caregivers together.",
+    },
+    desc: {
+      pt: "Famílias publicam vagas com rotina, região e horários e comparam perfis de cuidadores; cuidadores se candidatam ou respondem a convites. A confiança é o produto: verificação de identidade e certificados separada do que é autodeclarado, e dados sensíveis fora dos perfis públicos.",
+      en: "Families post jobs with the routine, area and hours and compare caregiver profiles; caregivers apply or answer invitations. Trust is the product: identity and certificate checks kept apart from self-declared experience, and sensitive data kept out of public profiles.",
+    },
+    bullets: [
+      { pt: "Vagas, candidaturas, convites e propostas num só lugar", en: "Jobs, applications, invitations and offers in one place" },
+      { pt: "Chat ligado a cada vaga", en: "Chat tied to each job" },
+      { pt: "Verificação feita pelo backoffice", en: "Verification handled by the back office" },
+      { pt: "Denúncia, bloqueio e central de ajuda", en: "Reporting, blocking and a help centre" },
+    ],
+    tags: ["Marketplace", "Backoffice", "APIs"],
+  },
+  {
+    slug: "zeloclub-care",
+    name: "Zeloclub Care",
+    kind: { pt: "SaaS B2B · gestão do cuidado", en: "B2B SaaS · care management" },
+    url: "https://care.zeloclub.com.br",
+    domain: "care.zeloclub.com.br",
+    image: "/portfolio/zeloclub-care.webp",
+    alt: { pt: "Página do Zeloclub Care com o painel da clínica e o app do cuidador", en: "Zeloclub Care page with the clinic dashboard and the caregiver app" },
+    summary: {
+      pt: "Gestão de clínicas, casas de repouso e home cares, no Brasil e em Portugal.",
+      en: "Management for clinics, care homes and home care companies, in Brazil and Portugal.",
+    },
+    desc: {
+      pt: "Substitui planilhas, grupos de WhatsApp e cadernos por três frentes ligadas: o painel da clínica, o app do cuidador e o app da família. Cada registro fica com autor, hora e versão.",
+      en: "Replaces spreadsheets, WhatsApp groups and paper logs with three connected parts: the clinic dashboard, the caregiver app and the family app. Every entry keeps its author, time and version.",
+    },
+    bullets: [
+      { pt: "Escalas com arrastar e soltar e alerta de turnos descobertos", en: "Drag-and-drop rosters that flag uncovered shifts" },
+      { pt: "App do cuidador que funciona sem internet", en: "Caregiver app that works offline" },
+      { pt: "Linha do tempo do dia para a família", en: "A daily timeline for the family" },
+      { pt: "LGPD e RGPD desde a base, dados na União Europeia", en: "LGPD and GDPR by design, data hosted in the EU" },
+    ],
+    tags: ["SaaS", "Offline-first PWA", "LGPD / GDPR"],
+  },
+  {
+    slug: "casa-giardino",
+    name: "Casa Giardino",
+    kind: { pt: "E-commerce · loja de plantas", en: "E-commerce · plant shop" },
+    url: "https://casagiardino.com.br",
+    domain: "casagiardino.com.br",
+    image: "/portfolio/casa-giardino.webp",
+    alt: { pt: "Página inicial da Casa Giardino: um pouco do quintal na sua casa", en: "Casa Giardino home page: a bit of the garden in your home" },
+    summary: {
+      pt: "Loja de plantas em Brasília, do quintal para a sua casa.",
+      en: "A plant shop in Brasília, from the garden to your home.",
+    },
+    desc: {
+      pt: "Catálogo, loja e painel de gestão para um viveiro de quintal. Cada planta mostra foto, preço e cuidados, e o cliente escolhe entre retirada agendada e entrega no Distrito Federal.",
+      en: "Catalogue, shop and admin panel for a backyard nursery. Each plant shows a photo, the price and how to care for it, and customers choose between a booked pickup and delivery across the Federal District.",
+    },
+    bullets: [
+      { pt: "Filtros por luz, rega e plantas seguras para pets", en: "Filters by light, watering and pet-safe plants" },
+      { pt: "Passeio virtual pelo quintal", en: "A virtual walk through the garden" },
+      { pt: "Carrinho com reserva da peça enquanto o pagamento é feito", en: "Cart that holds the item while payment goes through" },
+      { pt: "Painel para a dona gerir plantas e pedidos", en: "Admin panel for the owner to manage plants and orders" },
+    ],
+    tags: ["E-commerce", "Catalog", "Admin"],
+  },
+];
+
+export const portfolio = {
+  idx: "[ 02 — PORTFÓLIO ]",
+  title: { pt: "Produtos que construímos.", en: "Products we built." },
+  note: {
+    pt: "Do firmware ao SaaS: produtos próprios e de parceiros, desenhados e desenvolvidos pela DIV de ponta a ponta.",
+    en: "From firmware to SaaS: our own products and partners', designed and built end to end by DIV.",
+  },
+  more: { pt: "Ver o portfólio", en: "See the work" },
+  visit: { pt: "Visitar", en: "Visit" },
+};
+
+export const portfolioPage = {
+  kicker: { pt: "Portfólio", en: "Work" },
+  titleA: { pt: "Do protótipo", en: "From prototype" },
+  titleB: { pt: "ao produto no ar.", en: "to product live." },
+  lead: {
+    pt: "Hardware, apps desktop, marketplaces, SaaS e lojas: tudo desenhado, desenvolvido e mantido pela DIV, do produto ao deploy.",
+    en: "Hardware, desktop apps, marketplaces, SaaS and shops: all designed, built and maintained by DIV, from product to deploy.",
+  },
+  delivered: { pt: "O que entregamos", en: "What we delivered" },
+  visit: { pt: "Visitar o site", en: "Visit the site" },
+  cta: {
+    kicker: { pt: "Próximo passo", en: "Next step" },
+    heading: { pt: "O próximo pode ser o seu.", en: "The next one could be yours." },
+    sub: {
+      pt: "Conte o que você quer colocar no ar. Respondemos com um caminho claro e um prazo realista.",
+      en: "Tell us what you want to ship. We'll reply with a clear path and a realistic timeline.",
+    },
+    button: { pt: "Iniciar conversa", en: "Start a conversation" },
+  },
 };
